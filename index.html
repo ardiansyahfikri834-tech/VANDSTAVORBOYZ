@@ -1,1 +1,1525 @@
-# VANDSTAVORBOYZ
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no,email=no,address=no">
+    <title>VANDSTAVOR | GEN 7</title>
+    
+    <link rel="icon" type="image/png" href="https://i.ibb.co.com/4nMWCS66/Untitled-design-10.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Orbitron:wght@600;700;800;900&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <style>
+        * , *::before, *::after { box-sizing: border-box; }
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: black; color: white; }
+        .brand-font {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            text-shadow: 0 0 16px rgba(239, 68, 68, 0.35);
+        }
+        .menu-font {
+            font-family: 'Sora', sans-serif;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+        }
+        img, video { max-width: 100%; height: auto; }
+        .safe-padding { padding-left: max(1.25rem, env(safe-area-inset-left)); padding-right: max(1.25rem, env(safe-area-inset-right)); }
+        a[x-apple-data-detectors],
+        .no-auto-link a[x-apple-data-detectors] {
+            color: inherit !important;
+            text-decoration: none !important;
+            pointer-events: none !important;
+        }
+        .glass-nav {
+            background: transparent;
+            backdrop-filter: blur(10px);
+            border-bottom: transparent;
+            box-shadow: none;
+            transition: all 0.35s ease;
+        }
+        .glass-nav.scrolled {
+            background: transparent;
+            border-bottom: transparent;
+            box-shadow: none;
+        }
+        .nav-link {
+            position: relative;
+            color: rgba(255, 255, 255, 0.9);
+            padding: 0.45rem 0.75rem;
+            border-radius: 9999px;
+            transition: all 0.25s ease;
+        }
+        .nav-link:hover {
+            color: #ffffff;
+            background: rgba(239, 68, 68, 0.16);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 18%;
+            right: 18%;
+            bottom: 0.18rem;
+            height: 2px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0), rgba(239, 68, 68, 1), rgba(239, 68, 68, 0));
+            opacity: 0;
+            transform: scaleX(0.4);
+            transition: all 0.25s ease;
+        }
+        .nav-link:hover::after {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+
+        .mobile-panel {
+            position: fixed;
+            top: 4.9rem;
+            left: 1rem;
+            right: 1rem;
+            z-index: 95;
+            background: linear-gradient(145deg, rgba(17, 17, 17, 0.88), rgba(17, 17, 17, 0.58));
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+            border-radius: 1rem;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
+            transition: max-height 0.35s ease, opacity 0.3s ease, transform 0.3s ease;
+        }
+        .mobile-panel.open {
+            max-height: 420px;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .mobile-link {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 0.75rem;
+            padding: 0.55rem 0.8rem;
+            transition: all 0.2s ease;
+        }
+        .mobile-link:hover {
+            border-color: rgba(239, 68, 68, 0.5);
+            background: rgba(239, 68, 68, 0.14);
+            color: #fff;
+        }
+        
+        .text-gradient { background: linear-gradient(to right, #ff0000, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .swiper-pagination-bullet { background: #ff0000; }
+        .card-hover:hover { transform: translateY(-10px); transition: all 0.3s ease; }
+        .member-img { filter: grayscale(100%); transition: all 0.5s ease; }
+        .card-hover:hover .member-img { filter: grayscale(0%); transform: scale(1.05); }
+        
+        .swiper-scrollbar { background: rgba(255,255,255,0.1); }
+        .swiper-scrollbar-drag { background: #ff0000; }
+
+        .subscribe-card { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); }
+        .subscribe-input { background: rgba(255, 255, 255, 0.2); color: #111827; }
+        .subscribe-input::placeholder { color: rgba(17, 24, 39, 0.7); }
+        .subscribe-btn { background: #cfcfcf; color: #7a0f0f; }
+        .subscribe-btn:hover { background: #bdbdbd; }
+
+        .subscribe-modal { background: rgba(0, 0, 0, 0.55); }
+        .subscribe-modal-card { background: #ffffff; color: #111; }
+        .members-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 130;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(7px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .members-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .members-panel {
+            width: min(1140px, 100%);
+            max-height: 88vh;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: linear-gradient(145deg, rgba(12, 12, 12, 0.95), rgba(18, 18, 18, 0.9));
+            box-shadow: 0 24px 65px rgba(0, 0, 0, 0.45);
+            transform: translateY(20px) scale(0.97);
+            transition: transform 0.35s ease;
+        }
+        .members-overlay.open .members-panel {
+            transform: translateY(0) scale(1);
+        }
+        .members-grid {
+            max-height: calc(88vh - 170px);
+            overflow-y: auto;
+        }
+        .member-hidden {
+            display: none !important;
+        }
+
+        .page-loader {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #2a0000, #000 60%);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader-ring {
+            width: 90px;
+            height: 90px;
+            border-radius: 9999px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-top-color: #ef4444;
+            animation: loaderSpin 1s linear infinite;
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.55);
+        }
+        .loader-text {
+            position: absolute;
+            top: calc(50% + 76px);
+            left: 50%;
+            transform: translateX(-50%);
+            letter-spacing: 0.4em;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            animation: pulseText 2.6s ease-in-out infinite;
+            white-space: nowrap;
+            text-align: center;
+        }
+        .scroll-progress {
+            position: fixed;
+            inset: 0 auto auto 0;
+            height: 3px;
+            width: 0%;
+            z-index: 160;
+            background: linear-gradient(90deg, #ef4444, #ffffff);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.7);
+            transition: width 0.15s linear;
+        }
+        .cursor-glow {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(239, 68, 68, 0.22), rgba(239, 68, 68, 0));
+            pointer-events: none;
+            z-index: 20;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: screen;
+            transition: opacity 0.25s ease;
+        }
+        .hero-cinematic {
+            animation: heroEntrance 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .float-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(0px);
+            pointer-events: none;
+            animation: floatOrb 9s ease-in-out infinite;
+        }
+        .float-orb.orb-1 {
+            width: 280px;
+            height: 280px;
+            left: -80px;
+            top: 15%;
+            background: radial-gradient(circle at 30% 30%, rgba(239, 68, 68, 0.5), rgba(239, 68, 68, 0));
+        }
+        .float-orb.orb-2 {
+            width: 330px;
+            height: 330px;
+            right: -120px;
+            bottom: 10%;
+            background: radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.2), rgba(239, 68, 68, 0));
+            animation-delay: -2.8s;
+        }
+        .hero-video-track {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.75s ease;
+        }
+        .hero-video-slide {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .hero-video-slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.42;
+        }
+        .hero-video-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero-video-dot {
+            width: 0.8rem;
+            height: 0.8rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .hero-video-dot:hover {
+            transform: scale(1.12);
+            border-color: rgba(239, 68, 68, 0.9);
+        }
+        .hero-video-dot.active {
+            background: #ef4444;
+            border-color: #ef4444;
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.8);
+        }
+        .cinematic-reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .cinematic-reveal.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .background-particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 8;
+            overflow: hidden;
+        }
+        .bg-particle {
+            position: absolute;
+            bottom: -20px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(239, 68, 68, 0.95), rgba(239, 68, 68, 0.08));
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.65);
+            animation: particleRise linear infinite;
+        }
+
+        @keyframes loaderSpin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulseText {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+        @keyframes heroEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        @keyframes floatOrb {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(0, -35px, 0) scale(1.08); }
+        }
+
+        @keyframes particleRise {
+            0% {
+                transform: translate3d(0, 0, 0) scale(0.8);
+                opacity: 0;
+            }
+            12% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate3d(0, -115vh, 0) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .loader-ring,
+            .loader-text,
+            .hero-cinematic,
+            .float-orb,
+            .cinematic-reveal {
+                animation: none !important;
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .cursor-glow,
+            .background-particles {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <div id="page-loader" class="page-loader" aria-hidden="true">
+        <div class="loader-ring"></div>
+        <p class="loader-text">VANDSTAVOR GEN7</p>
+    </div>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+    <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+    <div id="background-particles" class="background-particles" aria-hidden="true"></div>
+
+    <nav class="sticky top-0 w-full max-w-full z-[100] py-4 px-6 md:px-12 flex justify-between items-center glass-nav safe-padding">
+        <div class="flex items-center gap-2">
+            <img src="https://i.ibb.co.com/4nMWCS66/Untitled-design-10.png" alt="Vandstavor Gen7 Logo" class="w-10 h-10 rounded-full object-cover">
+            <span class="text-xl font-extrabold tracking-tighter italic brand-font">VANDSTAVOR <span class="text-red-600">GEN7</span></span>
+        </div>
+         <div class="hidden md:flex space-x-3 text-sm uppercase menu-font">
+            <a href="#home" class="nav-link menu-font">Home</a>
+            <a href="#about" class="nav-link menu-font">About</a>
+            <a href="#members" class="nav-link menu-font">Members</a>
+            <a href="#garage" class="nav-link menu-font">Album</a>
+            <a href="#achievements" class="nav-link menu-font">Achievements</a>
+            <a href="#contact" class="nav-link menu-font">Contact</a>
+        </div>
+        <button id="mobile-menu-button" class="md:hidden text-lg w-11 h-11 rounded-xl border border-white/20 bg-white/5 backdrop-blur-md hover:bg-white/10 transition" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+    <div id="mobile-menu" class="mobile-panel md:hidden px-4 py-4 safe-padding">
+        <div class="grid grid-cols-2 gap-3 font-semibold text-xs uppercase tracking-[0.18em]">
+            <a href="#home" class="mobile-link menu-font">Home</a>
+            <a href="#about" class="mobile-link menu-font">About</a>
+            <a href="#members" class="mobile-link menu-font">Members</a>
+            <a href="#garage" class="mobile-link menu-font">Album</a>
+            <a href="#achievements" class="mobile-link menu-font">Achievements</a>
+            <a href="#contact" class="mobile-link menu-font">Contact</a>
+        </div>
+    </div>
+
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <div class="float-orb orb-1"></div>
+    <div class="float-orb orb-2"></div>
+
+    <!-- VIDEO BACKGROUND -->
+    <!-- VIDEO BACKGROUND CAROUSEL -->
+    <div id="hero-video-track" class="absolute inset-0 z-0 hero-video-track" aria-hidden="true">
+        <div class="hero-video-slide">
+            <video id="hero-video-1" muted playsinline preload="metadata" autoplay>
+                <source src="https://res.cloudinary.com/ddc1rmczp/video/upload/v1769928783/WhatsApp_Video_2026-01-25_at_15.41.21_tgtuhn.mp4" type="video/mp4">
+                Browser kamu tidak mendukung video.
+            </video>
+        </div>
+        <div class="hero-video-slide">
+            <video id="hero-video-2" muted playsinline preload="metadata">
+                <source src="https://res.cloudinary.com/ddc1rmczp/video/upload/v1770015194/WhatsApp_Video_2026-01-26_at_09.17.44_tncdkz.mp4" type="video/mp4">
+                Browser kamu tidak mendukung video.
+            </video>
+        </div>
+    </div>
+
+    <!-- GRADIENT OVERLAY -->
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/60 to-[#0a0a0a] z-0"></div>
+
+    <!-- CONTENT -->
+    <div class="relative z-10 text-center px-4 hero-cinematic" data-aos="fade-up" data-aos-duration="1000">
+        <h4 class="text-red-600 font-bold tracking-[0.3em] mb-4 uppercase">
+            Memories & Togetherness
+        </h4>
+
+       <h1 class="text-4xl sm:text-5xl md:text-8xl font-black mb-6 leading-tight brand-font">
+            VANDSTAVOR <br>
+            <span class="text-gradient">ALBUM</span>
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-gray-400 text-lg md:text-xl mb-10">
+            "Togetherness and closeness are the keys to strong cooperation in living through the twists and turns of life".
+        </p>
+
+        <div id="hero-video-dots" class="hero-video-dots" aria-label="Pilih video background">
+            <button type="button" class="hero-video-dot active" data-slide-index="0" aria-label="Pilih video pertama"></button>
+            <button type="button" class="hero-video-dot" data-slide-index="1" aria-label="Pilih video kedua"></button>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="#members"
+               class="bg-red-600 hover:bg-red-700 text-white px-10 py-4 rounded-full font-bold transition-all transform hover:scale-105">
+                Meet Members
+            </a>
+            <a href="#garage"
+               class="border border-white/30 hover:bg-white/10 text-white px-10 py-4 rounded-full font-bold transition-all">
+                Explore Album
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="about" class="py-24 px-6 md:px-20">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div data-aos="fade-right">
+                <h2 class="text-4xl font-extrabold mb-6">Born from <span class="text-red-600">Passion</span>, Driven by Innovation.</h2>
+                <p class="text-gray-400 leading-relaxed mb-6">
+                    VANDSTAVOR, the 7th generation of MA DAFI Sidoarjo, embodies steadfastness, unity, and resilience. Founded upon the values of togetherness and solidarity, we move forward with determination, striving toward a future defined by strong character, clear vision, and meaningful contribution.
+                </p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="border-l-4 border-red-600 pl-4">
+                        <h3 class="text-3xl font-bold">20+</h3>
+                        <p class="text-sm text-gray-500 uppercase tracking-tighter">National Awards</p>
+                    </div>
+                    <div class="border-l-4 border-red-600 pl-4">
+                        <h3 class="text-3xl font-bold">3</h3>
+                        <p class="text-sm text-gray-500 uppercase tracking-tighter">Years Experience</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative" data-aos="fade-left">
+                <img src="https://i.ibb.co.com/HDDXpXf1/Whats-App-Image-2026-01-30-at-12-53-12-1.jpg" class="rounded-2xl shadow-2xl" alt="Team Work">
+                <div class="absolute -bottom-6 -left-6 bg-red-600 p-8 rounded-2xl hidden md:block">
+                    <p class="font-bold text-2xl text-white italic">"Excellence in every <br> joule of energy."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="members" class="py-24 bg-[#0a0a0a] overflow-hidden">
+        <div class="px-6 md:px-20 mb-12">
+            <h2 class="text-5xl font-black italic uppercase" data-aos="fade-right">OUR <span class="text-red-600">MEMBERS</span></h2>
+            <p class="text-gray-500 mt-2 italic" data-aos="fade-right" data-aos-delay="200">Swipe to meet the 34 legends (Use 2 fingers on trackpad)</p>
+        </div>
+
+        <div class="swiper memberSwiper px-4 md:px-20">
+            <div class="swiper-wrapper py-10">
+                
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918773/putra_30_w4avsk.jpg" class="w-full h-full object-cover member-img" alt="Member 1">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">MUHAMMAD AKMALUDDIN ROSYID</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Leader</p>
+                            <p class="text-gray-400 text-sm italic">"Vandstavor till i die."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918779/putra_14_ibvdgl.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">HANIF IKRAMIYA NABIL</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Secretary</p>
+                            <p class="text-gray-400 text-sm italic">"Sukses dunia dan akhirat."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918782/putra_32_ocxiti.jpg" class="w-full h-full object-cover member-img" alt="Member 3">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">RIZKY JAYA PUTRA PRASETYO</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Secretary</p>
+                            <p class="text-gray-400 text-sm italic">"Risk is better than regret."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918759/putra_15_ogvtby.jpg" class="w-full h-full object-cover member-img" alt="Member 4">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">FADHIL MUHAMMAD HARUN</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Treasurer</p>
+                            <p class="text-gray-400 text-sm italic">"Toward something better ."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918782/putra_8_ftklq2.jpg" class="w-full h-full object-cover member-img" alt="Member 5">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">ADEL ALFA SAVERO</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"What looks hard doesnt mean impossible."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918733/putra_10_fhcgaj.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">AHMAD ABDUL KHODIR JAELANI</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Jika Mudah Nyerah Mungkin Kurang Lillah.."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918742/putra_7_gn1ajz.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">AHMAD ALFIANSYAH SUBASTIAN</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Lakukan tanpa tapi, kerjakan tanpa nanti."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/duk56cgw5/image/upload/f_auto,q_auto,w_800/v1770101792/Untitled_design_12_bvpnxv.png" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">AHMAD NIZZAR FAIZ</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Tetap sabar, syukur, dan smile🙂."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918718/putra_11_ke1ubi.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">DHIYAA EL HAQ</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Diem itu emas tapi terlalu diem tidak menyelesaikan masalah."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918786/putra_17_c7xy9a.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">FAIZAN FATAH FIRMANSYAH</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Terkadang, hal menurutmu baik justru buruk bagimu."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918717/putra_34_o96nam.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">FARHAN RAMZI DANADYAKSA</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Apa bila sesuatu yang engkau senangi tidak terjadi, maka senangi lah apa yang terjadi."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/duk56cgw5/image/upload/q_auto/f_auto/v1776587858/Untitled_design_3_fwmskw.png" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">FIKRI TRI ARDIANSYAH</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Jangan biarkan hari berlalu tanpa Al-Qur’an, Karena di dalamnya ada petunjuk kehidupan.."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918731/putra_26_bq3ebc.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">HARUN YAHYA</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Hidupmu tidak akan berubah jika kamu tidak berani keluar dari zona nyamanmu."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918742/putra_33_d9zh54.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">HARYA FARUQ ARRAIS</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Life is about what you love."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918690/putra_19_az6f9k.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">HASYA FATHORONIY</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Jadilah pribadi yang menantang masa depan, bukan pengecut yang aman di zona nyaman."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918666/putra_18_zmxlcj.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">HILMI MUKHLAS SANDRIA</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"There is no shame in failure. At least you had the chance to learn from it."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918663/putra_28_qck5op.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">MIKAIL JUNOV</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Hidup sekali hiduplah yang berarti."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918641/putra_13_j0deu1.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">MOCH ALANDA FIKRI</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Apa yang kamu lakukan hari ini pasti akan ada hasil di suatu harii."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918651/putra_22_st3t0q.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">MUHAMMAD FAIZ</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Bermimpilah setinggi langit, seenggaknya klo jatuh....maaf ga jatuh."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918627/putra_23_hcixgr.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">MUHAMMAD FARREL ARYA SANTOSA</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"With great power comes great responsibility."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918685/putra_21_csbbyt.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">RAYHAN SYAH PUTRA</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"I'm okey because Allah."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918674/putra_27_gauwcp.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">RIFQY VIRDAN AL MUZAKKI</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Kamu tidak bisa lepas dari tanggung jawab hari esok dengan menghindarinya hari ini.."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918679/putra_29_sfcwbo.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">RIZKY MUHAMMAD</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Allah's plans are better than your dreams and in every situation, just say Alhamdulillah."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918726/putra_24_iyur52.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">SULTHAN RAUF AL RASYID</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Hidup sekali, mati pun sekali, Soal amal jangan sesekali."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918649/putra_25_ypnhfl.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">VIGO LABIB RAMADAN</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">""Let n be a non-negative integer. Thus, after n failures, simply make n+1 attempts."."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918647/putra_31_cxm8y4.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">ZHILLAN AKHDAN AL KHAIR</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Diri sejatimu mungkin bersembunyi di suatu tempat, carilah di dalam, ketika kamu menemukan dirimu, kamu dapat dengan bebas menjadi apa yang kamu inginkan.."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918625/putra_9_ckpxsh.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">DAFFA NURRAFI RAMADHAN</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"You free to be whatever you "  whatever ."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918615/putra_5_fnhfju.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">FAREVO AHMADDINEJAD</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Semoga kuat sampai tamat."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918616/putra_4_coigs6.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">FIRJATULLAH MUHAMMAD FIKRUL JADID</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Sabar meringankan, syukur menambahkan, zikir menenangkan, dan doa menguatkan."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918690/putra_6_z3vgre.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">MUHAMMAD ARDIANSYAH</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Lanjutkan impianmu untuk mencapai tujuanmu."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918608/putra_3_ykul44.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">MUHAMMAD ARIQ MUBARAK</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Yang paling dekat dengan kita bukanlah teman atau keluarga, tetapi kematian yang setiap saat bisa datang menjemput."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918608/putra_1_tjaife.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">MUHAMMAD HAFIZH AL AYYASY</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"العلم يرفع بيتا لا عماد له، والجهل يهدم بيتا العزى والشراف."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918679/putra_12_pxai5k.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">RAFIF RAGHID RABBANI</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Bukan tentang siapa yang paling cepat sampai, tapi siapa yang tetap jalan walau jalannya berat."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="bg-[#111] rounded-3xl overflow-hidden border border-white/5 card-hover">
+                        <div class="h-80 overflow-hidden bg-gray-900">
+                            <img src="https://res.cloudinary.com/ddc1rmczp/image/upload/f_auto,q_auto,w_800/v1769918608/putra_2_co4utc.jpg" class="w-full h-full object-cover member-img" alt="Member 2">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold uppercase italic tracking-wider">WAHYU RIZQI HABIBULLAH</h3>
+                            <p class="text-red-600 text-[10px] font-black tracking-[0.2em] mb-3 uppercase">Vandstavor Member</p>
+                            <p class="text-gray-400 text-sm italic">"Jangan berharap kepada seseorang karena kalau berharap kepda manusia belum tentu dikabulkan sedangkan berharap kepada allah dipastikan akan dikabulkan."</p>
+                        </div>
+                    </div>
+                </div>
+
+                </div>
+            <div class="swiper-scrollbar"></div>
+        </div>
+        <div class="px-6 md:px-20 mt-2">
+            <button
+                id="open-members-overlay"
+                type="button"
+                class="inline-flex items-center gap-2 rounded-full border border-red-500/60 bg-red-600/20 px-6 py-2.5 text-sm md:text-base font-bold tracking-wide hover:bg-red-600/35 transition"
+            >
+                <i class="fa-solid fa-layer-group"></i>
+                Lihat Lebih Banyak
+            </button>
+        </div>
+    </section>
+
+    <section id="garage" class="py-24 bg-[#111] overflow-hidden">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-black italic">OUR <span class="text-red-600">ALBUM</span></h2>
+            <p class="text-gray-500 mt-2">Always together until the end of life.</p>
+        </div>
+
+        <div class="swiper vehicleSwiper px-6">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide bg-[#1a1a1a] rounded-3xl overflow-hidden border border-white/5">
+                    <img src="https://images.unsplash.com/photo-1769740530247-0587e362793f?q=80&w=1929&auto=format&fit=crop" class="w-full h-64 object-cover" alt="Vandstavor X">
+                    <div class="p-8">
+                        <span class="text-red-600 font-bold text-sm">HAPPINESS</span>
+                        <h3 class="text-3xl font-bold mt-2 mb-4">Vandstavor X Evo</h3>
+                        <p class="text-gray-400 mb-6 text-sm">sense of inner peace and joy that comes from gratitude, meaningful moments, and accepting life as it is.</p>
+                        <div class="flex justify-between border-t border-white/10 pt-4">
+                            <div><p class="text-xs text-gray-500">CATEGORY</p><p class="font-bold">COMMON</p></div>
+                            <div><p class="text-xs text-gray-500">YEARS</p><p class="font-bold">2023</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide bg-[#1a1a1a] rounded-3xl overflow-hidden border border-white/5">
+                    <img src="https://res.cloudinary.com/duk56cgw5/image/upload/v1776655879/IMG-20241217-WA0032_hrdcrp.jpg" class="w-full h-64 object-cover" alt="Vandstavor XI">
+                    <div class="p-8">
+                        <span class="text-red-600 font-bold text-sm">PEACE</span>
+                        <h3 class="text-3xl font-bold mt-2 mb-4">Vandstavor XI Electric</h3>
+                        <p class="text-gray-400 mb-6 text-sm">state of calm and harmony within oneself and with others, achieved through understanding, acceptance, and balance in life..</p>
+                        <div class="flex justify-between border-t border-white/10 pt-4">
+                            <div><p class="text-xs text-gray-500">CATEGORY</p><p class="font-bold">EPIC</p></div>
+                            <div><p class="text-xs text-gray-500">YEARS</p><p class="font-bold">2024</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide bg-[#1a1a1a] rounded-3xl overflow-hidden border border-white/5">
+                    <img src="https://i.ibb.co.com/zVb96DFq/Whats-App-Image-2026-01-30-at-12-49-41-1.jpg" class="w-full h-64 object-cover" alt="Vandstavor XII Gold">
+                    <div class="p-8">
+                        <span class="text-red-600 font-bold text-sm">TOGETHERNESS</span>
+                        <h3 class="text-3xl font-bold mt-2 mb-4">Vandstavor XII Gold</h3>
+                        <p class="text-gray-400 mb-6 text-sm">pirit of unity and connection, built through mutual support, shared purpose, and growing stronger by moving forward as one.</p>
+                        <div class="flex justify-between border-t border-white/10 pt-4">
+                            <div><p class="text-xs text-gray-500">CATEGORY</p><p class="font-bold">LEGEND</p></div>
+                            <div><p class="text-xs text-gray-500">YEARS</p><p class="font-bold">2026</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide bg-[#1a1a1a] rounded-3xl overflow-hidden border border-white/5">
+                    <img src="https://i.ibb.co.com/XkyLL2bV/Whats-App-Image-2024-06-09-at-12-59-51-7860f294.jpg" class="w-full h-64 object-cover" alt="Vandstavor Album 3">
+                    <div class="p-8">
+                        <span class="text-red-600 font-bold text-sm">PROGRESS</span>
+                        <h3 class="text-3xl font-bold mt-2 mb-4">Vandstavor X Voltzen</h3>
+                        <p class="text-gray-400 mb-6 text-sm">continuous journey of growth, achieved through small steps, persistence, and the courage to keep moving forward.</p>
+                        <div class="flex justify-between border-t border-white/10 pt-4">
+                            <div><p class="text-xs text-gray-500">CATEGORY</p><p class="font-bold">RARE</p></div>
+                            <div><p class="text-xs text-gray-500">YEARS</p><p class="font-bold">2024</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide bg-[#1a1a1a] rounded-3xl overflow-hidden border border-white/5">
+                    <img src="https://i.ibb.co.com/jFJC3BH/Whats-App-Image-2026-01-30-at-12-53-11.jpg" class="w-full h-64 object-cover" alt="Vandstavor Album 4">
+                    <div class="p-8">
+                        <span class="text-red-600 font-bold text-sm">BEAUTY</span>
+                        <h3 class="text-3xl font-bold mt-2 mb-4">Vandstavor XII Phoenix</h3>
+                        <p class="text-gray-400 mb-6 text-sm">harmony found in simplicity, authenticity, and the quiet confidence of being true to oneself.</p>
+                        <div class="flex justify-between border-t border-white/10 pt-4">
+                            <div><p class="text-xs text-gray-500">CATEGORY</p><p class="font-bold">LEGEND</p></div>
+                            <div><p class="text-xs text-gray-500">YEARS</p><p class="font-bold">2025</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination mt-10 relative"></div>
+        </div>
+    </section>
+
+    <section id="achievements" class="py-24 px-6 md:px-20">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+            <h2 class="text-5xl font-black italic uppercase" data-aos="fade-right">Winner's <br><span class="text-red-600">Podium</span></h2>
+            <p class="text-gray-400 max-w-md text-right" data-aos="fade-left">Consistently bringing home trophies from national arenas.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white/5 p-8 rounded-2xl card-hover border border-white/10" data-aos="zoom-in">
+                <div class="text-red-600 text-4xl mb-4"><i class="fa-solid fa-trophy"></i></div>
+                <h3 class="text-xl font-bold mb-2">1st Futsal Boarding School 2025</h3>
+                <p class="text-gray-400 text-sm">Sukodono, Sidoarjo. Menunjukkan performa permainan futsal yang luar biasa.</p>
+            </div>
+            <div class="bg-white/5 p-8 rounded-2xl card-hover border border-white/10" data-aos="zoom-in" data-aos-delay="200">
+                <div class="text-red-600 text-4xl mb-4"><i class="fa-solid fa-trophy"></i></div>
+                <h3 class="text-xl font-bold mb-2">1st Mathematics Olympiad 2025</h3>
+                <p class="text-gray-400 text-sm">Kemampuan membantai soal matematika yang sangat sulit tingkat nasional.</p>
+            </div>
+            <div class="bg-white/5 p-8 rounded-2xl card-hover border border-white/10" data-aos="zoom-in" data-aos-delay="300">
+                <div class="text-red-600 text-4xl mb-4"><i class="fa-solid fa-trophy"></i></div>
+                <h3 class="text-xl font-bold mb-2">2nd MFQ 2024</h3>
+                <p class="text-gray-400 text-sm">Memahami dan menjelaskan isi Al-Qur'an dengan sangat baik.</p>
+            </div>
+            <div class="bg-white/5 p-8 rounded-2xl card-hover border border-white/10" data-aos="zoom-in" data-aos-delay="300">
+                <div class="text-red-600 text-4xl mb-4"><i class="fa-solid fa-trophy"></i></div>
+                <h3 class="text-xl font-bold mb-2">1st Mathematics HIFEST 2026</h3>
+                <p class="text-gray-400 text-sm">Mengerjakan dan menjelaskan beberapa soal sulit matematika.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="members-overlay" class="members-overlay" aria-hidden="true">
+        <div class="members-panel">
+            <div class="flex items-center justify-between gap-4 px-5 md:px-8 py-5 border-b border-white/10">
+                <div>
+                    <h3 class="text-2xl md:text-3xl font-black uppercase italic">Menu <span class="text-red-600">Siswa</span></h3>
+                    <p class="text-gray-400 text-sm">Cari nama siswa biar lebih cepat tanpa harus geser satu-satu.</p>
+                </div>
+                <button id="close-members-overlay" type="button" class="w-10 h-10 rounded-full border border-white/20 hover:bg-white/10 transition" aria-label="Tutup menu siswa">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="px-5 md:px-8 py-4 border-b border-white/5">
+                <label for="member-search-input" class="sr-only">Search siswa</label>
+                <div class="flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-4 py-2.5">
+                    <i class="fa-solid fa-magnifying-glass text-red-500"></i>
+                    <input
+                        id="member-search-input"
+                        type="text"
+                        placeholder="Search siswa..."
+                        class="w-full bg-transparent text-sm md:text-base text-white placeholder:text-gray-500 focus:outline-none"
+                    >
+                </div>
+            </div>
+            <div id="members-grid" class="members-grid p-5 md:p-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            <p id="members-empty-state" class="hidden px-8 pb-7 text-center text-gray-400 italic">Siswa tidak ditemukan. Coba kata kunci lain.</p>
+        </div>
+    </div>
+
+    <footer id="contact" class="bg-black pt-20 pb-10 px-6 md:px-20 border-t border-white/5">
+        <div class="grid md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-1 md:col-span-2">
+                 <h2 class="text-3xl font-black italic mb-6 brand-font">VANDSTAVOR <span class="text-red-600">GEN7</span></h2>
+                <p class="text-gray-500 max-w-sm mb-6">MA DAFI PESANTREN AL-QUR'AN SCIENCE, Sukodono, Sidoarjo, Jawa Timur, Indonesia.</p>
+                <div class="flex space-x-4 text-2xl">
+                    <a href="https://www.instagram.com/vandstavor/" target="_blank" class="text-white hover:text-red-600 transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="text-white hover:text-red-600 transition"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" class="text-white hover:text-red-600 transition"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="text-white hover:text-red-600 transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 text-red-600 italic uppercase">Quick Links</h4>
+                <ul class="space-y-4 text-gray-400 text-sm">
+                    <li><a href="#about" class="hover:text-white transition">Vandstavor Info</a></li>
+                    <li><a href="#members" class="hover:text-white transition">Our Team</a></li>
+                    <li><a href="https://share.google/2tRePTXh1X4VbWzGz" target="_blank" class="hover:text-white transition font-semibold">Address</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 text-red-600 italic uppercase">Contact Us</h4>
+                <p class="text-gray-400 text-sm mb-2">vndstvr@gmail.com</p>
+                <p class="text-gray-400 text-sm mb-6">+62 815-5401-6204</p>
+                <div class="mt-6">
+                    <h5 class="text-lg font-black mb-2">Stay Up to Date</h5>
+                    <form id="subscribe-form" class="flex flex-col sm:flex-row gap-3">
+                        <input
+                            id="subscribe-email"
+                            type="email"
+                            placeholder="Masukkan email kamu"
+                            class="flex-1 rounded-lg bg-white/10 border border-white/10 px-3 py-1.5 text-xs text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-red-600"
+                            required
+                        >
+                        <button
+                            type="submit"
+                            class="bg-[#e32d2d] hover:bg-red-700 text-white px-4 py-1.5 rounded-lg font-bold text-xs transition-transform active:scale-95"
+                        >
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-xs border-t border-white/5 pt-10 no-auto-link select-none">
+            <a href="https://fikriardiansyah123.github.io/FIKRI-TRI-ARDIANSYAH/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">
+                &copy; 2026 فكري تري ارديانشاه and Vandstavor Team. Developed with Passion.
+            </a>
+        </div>
+    </footer>
+
+    <div id="subscribe-modal" class="fixed inset-0 hidden items-center justify-center z-[120]">
+        <div class="absolute inset-0 subscribe-modal-backdrop"></div>
+        <div class="relative bg-white text-black rounded-3xl shadow-2xl max-w-md w-[90%] px-7 py-8">
+            <h3 class="text-xl font-black mb-5">Check your email again</h3>
+            <div class="flex flex-col sm:flex-row gap-3 mb-8">
+                <input
+                    id="subscribe-confirmation"
+                    type="email"
+                    class="flex-1 rounded-full bg-gray-200 px-4 py-2 text-sm text-gray-900 focus:outline-none"
+                    readonly
+                >
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button
+                    type="button"
+                    id="subscribe-cancel"
+                    class="flex-1 rounded-full bg-gray-100 text-red-600 font-semibold py-2 transition hover:bg-gray-200"
+                >
+                    Cancel
+                </button>
+                <button
+                    type="button"
+                    id="subscribe-confirm"
+                    class="flex-1 rounded-full bg-[#e32d2d] text-white font-semibold py-2 transition hover:bg-red-700"
+                >
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ once: true });
+
+            const memberSwiper = new Swiper('.memberSwiper', {
+                slidesPerView: 1,
+                spaceBetween: 12,
+                mousewheel: { forceToAxis: true },
+                scrollbar: { el: '.swiper-scrollbar', draggable: true },
+                breakpoints: {
+                    640: { slidesPerView: 2 },
+                    1024: { slidesPerView: 4 }
+                }
+            });
+
+            const vehicleSwiper = new Swiper('.vehicleSwiper', {
+                slidesPerView: 1,
+                spaceBetween: 30,
+                centeredSlides: false,
+                pagination: { el: '.swiper-pagination', clickable: true },
+                breakpoints: {
+                    768: { slidesPerView: 2 },
+                    1024: { slidesPerView: 2.5 }
+                }
+            });
+
+            const nav = document.querySelector('nav');
+            const scrollProgress = document.getElementById('scroll-progress');
+
+            const updateNavState = () => {
+                if (!nav) {
+                    return;
+                }
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled', 'py-4');
+                    nav.classList.remove('py-6');
+                } else {
+                    nav.classList.remove('scrolled', 'py-4');
+                    nav.classList.add('py-6');
+                }
+
+                if (scrollProgress) {
+                    const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const progress = documentHeight > 0 ? (window.scrollY / documentHeight) * 100 : 0;
+                    scrollProgress.style.width = `${Math.min(progress, 100)}%`;
+                }
+            };
+
+            window.addEventListener('scroll', updateNavState);
+            window.addEventListener('hashchange', updateNavState);
+            updateNavState();
+
+            const EMAILJS_PUBLIC_KEY = "DXKQDIG3vOYl1rnTT";
+            const EMAILJS_SERVICE_ID = "service_6ia7ctl";
+            const EMAILJS_TEMPLATE_ID = "template_ud43el7";
+
+            if (window.emailjs) {
+                emailjs.init(EMAILJS_PUBLIC_KEY);
+            } else {
+                console.warn('EmailJS belum termuat. Pastikan script EmailJS bisa diakses.');
+            }
+
+            const subscribeForm = document.getElementById('subscribe-form');
+            const subscribeEmail = document.getElementById('subscribe-email');
+            const subscribeModal = document.getElementById('subscribe-modal');
+            const subscribeConfirmation = document.getElementById('subscribe-confirmation');
+            const subscribeCancel = document.getElementById('subscribe-cancel');
+            const subscribeConfirm = document.getElementById('subscribe-confirm');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const pageLoader = document.getElementById('page-loader');
+            const cursorGlow = document.getElementById('cursor-glow');
+            const backgroundParticles = document.getElementById('background-particles');
+            const openMembersOverlayButton = document.getElementById('open-members-overlay');
+            const closeMembersOverlayButton = document.getElementById('close-members-overlay');
+            const membersOverlay = document.getElementById('members-overlay');
+            const membersGrid = document.getElementById('members-grid');
+            const memberSearchInput = document.getElementById('member-search-input');
+            const membersEmptyState = document.getElementById('members-empty-state');
+            const heroVideoTrack = document.getElementById('hero-video-track');
+            const heroVideos = Array.from(heroVideoTrack?.querySelectorAll('video') || []);
+            const heroVideoDots = Array.from(document.querySelectorAll('.hero-video-dot'));
+
+            const setupHeroVideoCarousel = () => {
+                if (!heroVideoTrack || heroVideos.length === 0) return;
+                let activeIndex = 0;
+
+                const updateHeroVideoUI = () => {
+                    heroVideoTrack.style.transform = `translateX(-${activeIndex * 100}%)`;
+                    heroVideoDots.forEach((dot, index) => {
+                        dot.classList.toggle('active', index === activeIndex);
+                    });
+                };
+
+                const playVideo = (index) => {
+                    const safeIndex = (index + heroVideos.length) % heroVideos.length;
+                    activeIndex = safeIndex;
+                    updateHeroVideoUI();
+
+                    heroVideos.forEach((video, videoIndex) => {
+                        if (videoIndex !== activeIndex) {
+                            video.pause();
+                            video.currentTime = 0;
+                        }
+                    });
+
+                    const activeVideo = heroVideos[activeIndex];
+                    if (activeVideo) {
+                        const playPromise = activeVideo.play();
+                        if (playPromise?.catch) {
+                            playPromise.catch(() => {});
+                        }
+                    }
+                };
+
+                heroVideos.forEach((video, index) => {
+                    video.addEventListener('ended', () => {
+                        playVideo(index + 1);
+                    });
+                });
+
+                heroVideoDots.forEach((dot) => {
+                    dot.addEventListener('click', () => {
+                        const index = Number(dot.dataset.slideIndex || 0);
+                        playVideo(index);
+                    });
+                });
+
+                playVideo(0);
+            };
+
+            setTimeout(() => {
+                pageLoader?.classList.add('hidden');
+            }, 850);
+
+            setupHeroVideoCarousel();
+
+            if (backgroundParticles) {
+                const particleCount = 26;
+                for (let i = 0; i < particleCount; i += 1) {
+                    const particle = document.createElement('span');
+                    particle.className = 'bg-particle';
+                    const size = Math.random() * 4 + 2;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.animationDuration = `${Math.random() * 6 + 5}s`;
+                    particle.style.animationDelay = `${Math.random() * 5}s`;
+                    particle.style.opacity = `${Math.random() * 0.5 + 0.2}`;
+                    backgroundParticles.appendChild(particle);
+                }
+            }
+
+            const revealTargets = document.querySelectorAll('section h2, section p, .card-hover, .vehicleSwiper .swiper-slide, footer > div');
+            revealTargets.forEach((el) => el.classList.add('cinematic-reveal'));
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+
+            revealTargets.forEach((el) => revealObserver.observe(el));
+
+            if (cursorGlow) {
+                window.addEventListener('mousemove', (event) => {
+                    cursorGlow.style.left = `${event.clientX}px`;
+                    cursorGlow.style.top = `${event.clientY}px`;
+                });
+
+                window.addEventListener('mouseout', () => {
+                    cursorGlow.style.opacity = '0';
+                });
+
+                window.addEventListener('mouseover', () => {
+                    cursorGlow.style.opacity = '1';
+                });
+            }
+
+            const setMobileMenuState = (isOpen) => {
+                if (!mobileMenuButton || !mobileMenu) {
+                    return;
+                }
+                mobileMenu.classList.toggle('open', isOpen);
+                mobileMenuButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                mobileMenuButton.innerHTML = isOpen
+                    ? '<i class="fa-solid fa-xmark"></i>'
+                    : '<i class="fa-solid fa-bars"></i>';
+            };
+
+            const closeSubscribeModal = () => {
+                subscribeModal.classList.add('hidden');
+                subscribeModal.classList.remove('flex');
+            };
+
+            subscribeForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                if (!subscribeEmail.value) {
+                    subscribeEmail.focus();
+                    return;
+                }
+                subscribeConfirmation.value = subscribeEmail.value;
+                subscribeModal.classList.remove('hidden');
+                subscribeModal.classList.add('flex');
+            });
+
+            subscribeCancel.addEventListener('click', closeSubscribeModal);
+            subscribeConfirm.addEventListener('click', () => {
+                if (!subscribeEmail.value) {
+                    closeSubscribeModal();
+                    return;
+                }
+
+                if (!window.emailjs) {
+                    alert("EmailJS belum termuat. Pastikan script EmailJS bisa diakses.");
+                    return;
+                }
+
+                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+                    to_email: subscribeEmail.value,
+                    subject: "Terima kasih sudah subscribe!",
+                    message: "Terima kasih sudah bergabung. Kami akan kirim info terbaru ke email ini."
+                })
+                .then(() => {
+                    closeSubscribeModal();
+                    subscribeForm.reset();
+                    alert("Email berhasil dikirim!");
+                })
+                .catch(() => {
+                    alert("Gagal mengirim email. Pastikan konfigurasi EmailJS sudah benar.");
+                });
+            });
+
+
+            document.querySelectorAll('a[href="#home"]').forEach((homeLink) => {
+                homeLink.addEventListener('click', () => {
+                    setTimeout(updateNavState, 120);
+                });
+            });
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    const isOpen = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+                    setMobileMenuState(!isOpen);
+                });
+
+                mobileMenu.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', () => setMobileMenuState(false));
+                });
+
+                window.addEventListener('resize', () => {
+                    if (window.innerWidth >= 768) {
+                        setMobileMenuState(false);
+                    }
+                });
+            }
+
+            const setMembersOverlayState = (isOpen) => {
+                if (!membersOverlay) return;
+                membersOverlay.classList.toggle('open', isOpen);
+                membersOverlay.setAttribute('aria-hidden', String(!isOpen));
+                document.body.classList.toggle('overflow-hidden', isOpen);
+                if (isOpen) {
+                    setTimeout(() => memberSearchInput?.focus(), 120);
+                } else if (memberSearchInput) {
+                    memberSearchInput.value = '';
+                    memberSearchInput.dispatchEvent(new Event('input'));
+                }
+            };
+
+            const populateMembersGrid = () => {
+                if (!membersGrid) return;
+                const slides = document.querySelectorAll('.memberSwiper .swiper-slide');
+                slides.forEach((slide) => {
+                    const memberCard = slide.querySelector('.card-hover');
+                    const memberName = slide.querySelector('h3')?.textContent?.trim() || '';
+                    if (!memberCard) return;
+                    const cardClone = memberCard.cloneNode(true);
+                    cardClone.classList.add('h-full');
+                    cardClone.classList.remove('cinematic-reveal');
+                    cardClone.classList.add('show');
+                    cardClone.querySelectorAll('.cinematic-reveal').forEach((animatedEl) => {
+                        animatedEl.classList.remove('cinematic-reveal');
+                        animatedEl.classList.add('show');
+                    });
+                    cardClone.dataset.memberName = memberName.toLowerCase();
+
+                    const wrapper = document.createElement('article');
+                    wrapper.dataset.memberName = memberName.toLowerCase();
+                    wrapper.appendChild(cardClone);
+                    membersGrid.appendChild(wrapper);
+                });
+            };
+
+            const filterMembers = () => {
+                if (!membersGrid || !memberSearchInput) return;
+                const keyword = memberSearchInput.value.trim().toLowerCase();
+                const cards = membersGrid.querySelectorAll('article');
+                let visibleCount = 0;
+
+                cards.forEach((card) => {
+                    const name = card.dataset.memberName || '';
+                    const isVisible = !keyword || name.includes(keyword);
+                    card.classList.toggle('member-hidden', !isVisible);
+                    if (isVisible) visibleCount += 1;
+                });
+
+                membersEmptyState?.classList.toggle('hidden', visibleCount > 0);
+            };
+
+            populateMembersGrid();
+            memberSearchInput?.addEventListener('input', filterMembers);
+            openMembersOverlayButton?.addEventListener('click', () => setMembersOverlayState(true));
+            closeMembersOverlayButton?.addEventListener('click', () => setMembersOverlayState(false));
+
+            membersOverlay?.addEventListener('click', (event) => {
+                if (event.target === membersOverlay) {
+                    setMembersOverlayState(false);
+                }
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && membersOverlay?.classList.contains('open')) {
+                    setMembersOverlayState(false);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
