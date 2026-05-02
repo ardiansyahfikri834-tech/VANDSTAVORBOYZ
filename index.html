@@ -57,8 +57,8 @@
         .nav-link {
             position: relative;
             color: rgba(255, 255, 255, 0.88);
-            width: 2.8rem;
-            height: 2.8rem;
+            width: 2.45rem;
+            height: 2.45rem;
             border-radius: 9999px;
             display: inline-flex;
             align-items: center;
@@ -99,7 +99,7 @@
 
         .mobile-panel {
             position: fixed;
-            top: 4.9rem;
+            top: 4.4rem;
             left: 1rem;
             right: 1rem;
             z-index: 95;
@@ -409,12 +409,12 @@
     <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
     <div id="background-particles" class="background-particles" aria-hidden="true"></div>
 
-    <nav class="fixed top-0 left-0 w-full max-w-full z-[100] py-3 px-6 md:px-12 flex justify-between items-center glass-nav safe-padding">
+    <nav class="fixed top-0 left-0 w-full max-w-full z-[100] h-16 md:h-[4.25rem] px-4 md:px-10 flex justify-between items-center glass-nav safe-padding transition-all duration-300">
         <div class="flex items-center gap-2">
-            <img src="https://i.ibb.co.com/4nMWCS66/Untitled-design-10.png" alt="Vandstavor Gen7 Logo" class="w-10 h-10 rounded-full object-cover">
-            <span class="text-xl font-extrabold tracking-tighter italic brand-font">VANDSTAVOR <span class="text-red-600">GEN7</span></span>
+            <img src="https://i.ibb.co.com/4nMWCS66/Untitled-design-10.png" alt="Vandstavor Gen7 Logo" class="w-9 h-9 md:w-10 md:h-10 rounded-full object-cover transition-all duration-300">
+            <span class="text-base md:text-lg font-extrabold tracking-tight italic brand-font leading-none">VANDSTAVOR <span class="text-red-600">GEN7</span></span>
         </div>
-         <div class="hidden md:flex space-x-3 text-sm uppercase menu-font">
+         <div class="hidden md:flex space-x-2.5 text-sm uppercase menu-font">
             <a href="#home" class="nav-link menu-font" data-tooltip="Home" aria-label="Home">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 2.8 11.1l1.3 1.5L5.5 11v9.8h5.8v-6h1.4v6h5.8V11l1.4 1.6 1.3-1.5z"/></svg>
             </a>
@@ -437,7 +437,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm8 6 8-4H4l8 4Zm0 2L4 9v8h16V9l-8 4Z"/></svg>
             </a>
         </div>
-        <button id="mobile-menu-button" class="md:hidden text-lg w-11 h-11 rounded-xl border border-white/20 bg-white/5 backdrop-blur-md hover:bg-white/10 transition" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation">
+        <button id="mobile-menu-button" class="md:hidden text-base w-10 h-10 rounded-xl border border-white/20 bg-white/5 backdrop-blur-md hover:bg-white/10 transition" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation">
             <i class="fa-solid fa-bars"></i>
         </button>
     </nav>
@@ -1138,10 +1138,24 @@
     </div>
 
     <section id="kaleidoscope" class="py-20 px-6 md:px-12 bg-gradient-to-b from-black via-zinc-900/80 to-black safe-padding">
-        <div class="max-w-6xl mx-auto rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-8 md:p-10 shadow-2xl shadow-black/40">
+        <div class="max-w-6xl mx-auto rounded-3xl border border-red-500/20 bg-white/[0.03] backdrop-blur-md p-8 md:p-10 shadow-2xl shadow-black/40">
             <p class="text-red-500 tracking-[0.2em] uppercase text-xs mb-3 menu-font">Kaleidoscope Video</p>
-            <h2 class="text-3xl md:text-5xl font-black italic mb-4">KV <span class="text-red-600">Highlights</span></h2>
-            <p class="text-gray-300 max-w-3xl">Kumpulan momen sinematik terbaik Vandstavor Gen7 dalam format video, dirancang sebagai arsip visual perjalanan kebersamaan.</p>
+            <h2 class="text-3xl md:text-5xl font-black italic mb-4">Kaleidoscope <span class="text-red-600">Video</span></h2>
+            <p class="text-gray-300 max-w-3xl mb-10">Kumpulan momen sinematik terbaik Vandstavor Gen7 dalam format video yang bisa langsung diputar untuk menikmati setiap kenangan kebersamaan.</p>
+
+            <div class="max-w-5xl mx-auto" data-aos="fade-up" data-aos-duration="900">
+                <div id="kv-video-wrapper" class="group relative overflow-hidden rounded-xl shadow-2xl shadow-red-950/30 border border-white/10 transition-transform duration-500 hover:scale-[1.015]">
+                    <video id="kv-video" class="w-full aspect-video object-cover bg-black" controls preload="metadata" poster="https://i.ibb.co.com/4nMWCS66/Untitled-design-10.png">
+                        <source src="https://res.cloudinary.com/ddc1rmczp/video/upload/v1770015194/WhatsApp_Video_2026-01-26_at_09.17.44_tncdkz.mp4" type="video/mp4">
+                        Browser kamu tidak mendukung pemutaran video.
+                    </video>
+                    <button id="kv-play-overlay" type="button" aria-label="Putar video Kaleidoscope" class="absolute inset-0 flex items-center justify-center bg-black/45 backdrop-blur-[2px] transition-opacity duration-300 group-hover:bg-black/35">
+                        <span class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-red-600/90 border border-white/25 shadow-lg shadow-red-900/50 flex items-center justify-center">
+                            <i class="fa-solid fa-play text-white text-xl md:text-2xl ml-1"></i>
+                        </span>
+                    </button>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -1264,11 +1278,11 @@
                     return;
                 }
                 if (window.scrollY > 50) {
-                    nav.classList.add('scrolled', 'py-4');
-                    nav.classList.remove('py-6');
+                    nav.classList.add('scrolled', 'h-14', 'md:h-16');
+                    nav.classList.remove('h-16', 'md:h-[4.25rem]');
                 } else {
-                    nav.classList.remove('scrolled', 'py-4');
-                    nav.classList.add('py-6');
+                    nav.classList.remove('scrolled', 'h-14', 'md:h-16');
+                    nav.classList.add('h-16', 'md:h-[4.25rem]');
                 }
 
                 if (scrollProgress) {
@@ -1281,6 +1295,29 @@
             window.addEventListener('scroll', updateNavState);
             window.addEventListener('hashchange', updateNavState);
             updateNavState();
+
+            const kvVideo = document.getElementById('kv-video');
+            const kvPlayOverlay = document.getElementById('kv-play-overlay');
+
+            if (kvVideo && kvPlayOverlay) {
+                const hideOverlay = () => kvPlayOverlay.classList.add('opacity-0', 'pointer-events-none');
+                const showOverlay = () => kvPlayOverlay.classList.remove('opacity-0', 'pointer-events-none');
+
+                kvPlayOverlay.addEventListener('click', async () => {
+                    try {
+                        await kvVideo.play();
+                        hideOverlay();
+                    } catch (error) {
+                        console.warn('Gagal memutar video KV:', error);
+                    }
+                });
+
+                kvVideo.addEventListener('play', hideOverlay);
+                kvVideo.addEventListener('pause', () => {
+                    if (!kvVideo.ended) showOverlay();
+                });
+                kvVideo.addEventListener('ended', showOverlay);
+            }
 
             const EMAILJS_PUBLIC_KEY = "DXKQDIG3vOYl1rnTT";
             const EMAILJS_SERVICE_ID = "service_6ia7ctl";
