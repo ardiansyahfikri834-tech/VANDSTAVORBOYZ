@@ -42,44 +42,59 @@
             pointer-events: none !important;
         }
         .glass-nav {
-            background: transparent;
-            backdrop-filter: blur(10px);
-            border-bottom: transparent;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(0px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             box-shadow: none;
-            transition: all 0.35s ease;
+            transition: all 0.3s ease;
         }
         .glass-nav.scrolled {
-            background: transparent;
-            border-bottom: transparent;
-            box-shadow: none;
+            background: rgba(5, 5, 5, 0.55);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
         }
         .nav-link {
             position: relative;
-            color: rgba(255, 255, 255, 0.9);
-            padding: 0.45rem 0.75rem;
+            color: rgba(255, 255, 255, 0.88);
+            width: 2.8rem;
+            height: 2.8rem;
             border-radius: 9999px;
-            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            transition: all 0.3s ease;
         }
         .nav-link:hover {
             color: #ffffff;
-            background: rgba(239, 68, 68, 0.16);
+            background: rgba(239, 68, 68, 0.18);
+            border-color: rgba(239, 68, 68, 0.5);
+            transform: scale(1.1);
+            box-shadow: 0 0 22px rgba(239, 68, 68, 0.45);
         }
         .nav-link::after {
-            content: '';
+            content: attr(data-tooltip);
             position: absolute;
-            left: 18%;
-            right: 18%;
-            bottom: 0.18rem;
-            height: 2px;
+            left: 50%;
+            transform: translateX(-50%) translateY(6px);
+            bottom: -2.2rem;
+            font-size: 0.6rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            white-space: nowrap;
             border-radius: 9999px;
-            background: linear-gradient(90deg, rgba(239, 68, 68, 0), rgba(239, 68, 68, 1), rgba(239, 68, 68, 0));
+            padding: 0.28rem 0.55rem;
+            background: rgba(0, 0, 0, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             opacity: 0;
-            transform: scaleX(0.4);
-            transition: all 0.25s ease;
+            pointer-events: none;
+            transition: all 0.3s ease;
         }
         .nav-link:hover::after {
             opacity: 1;
-            transform: scaleX(1);
+            transform: translateX(-50%) translateY(0);
         }
 
         .mobile-panel {
@@ -110,13 +125,14 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
             background: rgba(255, 255, 255, 0.03);
             border-radius: 0.75rem;
-            padding: 0.55rem 0.8rem;
-            transition: all 0.2s ease;
+            padding: 0.7rem 0.8rem;
+            transition: all 0.3s ease;
         }
         .mobile-link:hover {
             border-color: rgba(239, 68, 68, 0.5);
             background: rgba(239, 68, 68, 0.14);
             color: #fff;
+            transform: scale(1.03);
         }
         
         .text-gradient { background: linear-gradient(to right, #ff0000, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -393,18 +409,33 @@
     <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
     <div id="background-particles" class="background-particles" aria-hidden="true"></div>
 
-    <nav class="sticky top-0 w-full max-w-full z-[100] py-4 px-6 md:px-12 flex justify-between items-center glass-nav safe-padding">
+    <nav class="fixed top-0 left-0 w-full max-w-full z-[100] py-3 px-6 md:px-12 flex justify-between items-center glass-nav safe-padding">
         <div class="flex items-center gap-2">
             <img src="https://i.ibb.co.com/4nMWCS66/Untitled-design-10.png" alt="Vandstavor Gen7 Logo" class="w-10 h-10 rounded-full object-cover">
             <span class="text-xl font-extrabold tracking-tighter italic brand-font">VANDSTAVOR <span class="text-red-600">GEN7</span></span>
         </div>
          <div class="hidden md:flex space-x-3 text-sm uppercase menu-font">
-            <a href="#home" class="nav-link menu-font">Home</a>
-            <a href="#about" class="nav-link menu-font">About</a>
-            <a href="#members" class="nav-link menu-font">Members</a>
-            <a href="#garage" class="nav-link menu-font">Album</a>
-            <a href="#achievements" class="nav-link menu-font">Achievements</a>
-            <a href="#contact" class="nav-link menu-font">Contact</a>
+            <a href="#home" class="nav-link menu-font" data-tooltip="Home" aria-label="Home">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 2.8 11.1l1.3 1.5L5.5 11v9.8h5.8v-6h1.4v6h5.8V11l1.4 1.6 1.3-1.5z"/></svg>
+            </a>
+            <a href="#about" class="nav-link menu-font" data-tooltip="About" aria-label="About">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5A9.5 9.5 0 1 0 12 21.5 9.5 9.5 0 0 0 12 2.5Zm0 4a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8Zm1.2 11h-2.4v-7h2.4v7Z"/></svg>
+            </a>
+            <a href="#members" class="nav-link menu-font" data-tooltip="Members" aria-label="Members">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11a3.3 3.3 0 1 0 0-6.6A3.3 3.3 0 0 0 16 11ZM8.2 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8.2 12.5c-2.7 0-4.9 1.6-4.9 3.6v2h9.8v-2c0-2-2.2-3.6-4.9-3.6Zm7.8 0c-.4 0-.8 0-1.2.1 1.1.9 1.8 2.1 1.8 3.4v2h4.1v-1.6c0-2.2-2.1-3.9-4.7-3.9Z"/></svg>
+            </a>
+            <a href="#garage" class="nav-link menu-font" data-tooltip="Album" aria-label="Album">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm3 3a1.7 1.7 0 1 0 0 3.4A1.7 1.7 0 0 0 7 8Zm13 8-4.5-4.7-3.4 3.5-2-2L4 16h16Z"/></svg>
+            </a>
+            <a href="#achievements" class="nav-link menu-font" data-tooltip="Achievements" aria-label="Achievements">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3H6v3H3v2a4 4 0 0 0 4 4h.1a5 5 0 0 0 3.9 3v2H8v2h8v-2h-3v-2a5 5 0 0 0 3.9-3H17a4 4 0 0 0 4-4V6h-3V3Zm-11 7a2 2 0 0 1-2-2h1V5h2v5Zm12-2a2 2 0 0 1-2 2V5h2v3Z"/></svg>
+            </a>
+            <a href="#kaleidoscope" class="nav-link menu-font" data-tooltip="KV" aria-label="KV (Kaleidoscope Video)">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h8A2.5 2.5 0 0 1 16 6.5V9l4.8-2.8A1.2 1.2 0 0 1 22 7.2v9.6a1.2 1.2 0 0 1-1.2 1L16 15v2.5a2.5 2.5 0 0 1-2.5 2.5h-8A2.5 2.5 0 0 1 3 17.5v-11Z"/></svg>
+            </a>
+            <a href="#contact" class="nav-link menu-font" data-tooltip="Contact" aria-label="Contact">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm8 6 8-4H4l8 4Zm0 2L4 9v8h16V9l-8 4Z"/></svg>
+            </a>
         </div>
         <button id="mobile-menu-button" class="md:hidden text-lg w-11 h-11 rounded-xl border border-white/20 bg-white/5 backdrop-blur-md hover:bg-white/10 transition" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation">
             <i class="fa-solid fa-bars"></i>
@@ -412,12 +443,13 @@
     </nav>
     <div id="mobile-menu" class="mobile-panel md:hidden px-4 py-4 safe-padding">
         <div class="grid grid-cols-2 gap-3 font-semibold text-xs uppercase tracking-[0.18em]">
-            <a href="#home" class="mobile-link menu-font">Home</a>
-            <a href="#about" class="mobile-link menu-font">About</a>
-            <a href="#members" class="mobile-link menu-font">Members</a>
-            <a href="#garage" class="mobile-link menu-font">Album</a>
-            <a href="#achievements" class="mobile-link menu-font">Achievements</a>
-            <a href="#contact" class="mobile-link menu-font">Contact</a>
+            <a href="#home" class="mobile-link menu-font flex items-center gap-2"><span>🏠</span>Home</a>
+            <a href="#about" class="mobile-link menu-font flex items-center gap-2"><span>ℹ️</span>About</a>
+            <a href="#members" class="mobile-link menu-font flex items-center gap-2"><span>👥</span>Members</a>
+            <a href="#garage" class="mobile-link menu-font flex items-center gap-2"><span>🖼️</span>Album</a>
+            <a href="#achievements" class="mobile-link menu-font flex items-center gap-2"><span>🏆</span>Achievements</a>
+            <a href="#kaleidoscope" class="mobile-link menu-font flex items-center gap-2"><span>🎬</span>KV</a>
+            <a href="#contact" class="mobile-link menu-font flex items-center gap-2"><span>✉️</span>Contact</a>
         </div>
     </div>
 
@@ -477,7 +509,6 @@
             </div>
         </div>
     </section>
-
 
     <section id="about" class="py-24 px-6 md:px-20">
         <div class="grid md:grid-cols-2 gap-16 items-center">
@@ -1105,6 +1136,14 @@
             <p id="members-empty-state" class="hidden px-8 pb-7 text-center text-gray-400 italic">Siswa tidak ditemukan. Coba kata kunci lain.</p>
         </div>
     </div>
+
+    <section id="kaleidoscope" class="py-20 px-6 md:px-12 bg-gradient-to-b from-black via-zinc-900/80 to-black safe-padding">
+        <div class="max-w-6xl mx-auto rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-8 md:p-10 shadow-2xl shadow-black/40">
+            <p class="text-red-500 tracking-[0.2em] uppercase text-xs mb-3 menu-font">Kaleidoscope Video</p>
+            <h2 class="text-3xl md:text-5xl font-black italic mb-4">KV <span class="text-red-600">Highlights</span></h2>
+            <p class="text-gray-300 max-w-3xl">Kumpulan momen sinematik terbaik Vandstavor Gen7 dalam format video, dirancang sebagai arsip visual perjalanan kebersamaan.</p>
+        </div>
+    </section>
 
     <footer id="contact" class="bg-black pt-20 pb-10 px-6 md:px-20 border-t border-white/5">
         <div class="grid md:grid-cols-4 gap-12 mb-16">
